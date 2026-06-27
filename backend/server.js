@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 
 // Serve static frontend files
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(path.join(__dirname, '..')));
 
 // PostgreSQL Pool Connection
 const pool = new Pool({
@@ -119,7 +119,7 @@ app.post('/api/outings', async (req, res) => {
 
 // For any other routes, serve frontend index.html
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+  res.sendFile(path.join(__dirname, '../index.html'));
 });
 
 // Start Server

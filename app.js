@@ -3,9 +3,11 @@
    ------------------------------------------------------------- */
 
 // API Base URL (Dynamic detection based on environment)
-const API_BASE = window.location.origin.includes('localhost') 
+// IMPORTANTE: Si subes el frontend a GitHub Pages y el backend a Render/Railway,
+// reemplaza la URL de abajo por la de tu backend en producción.
+const API_BASE = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
   ? 'http://localhost:3001' 
-  : window.location.origin;
+  : (window.location.origin.includes('github.io') ? 'https://TU-BACKEND-DEPLOYED.onrender.com' : window.location.origin);
 
 // State management
 const state = {
